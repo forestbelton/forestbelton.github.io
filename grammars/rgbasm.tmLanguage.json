@@ -1,0 +1,144 @@
+{
+  "name": "rgbasm",
+  "scopeName": "source.asm.gbz80",
+  "patterns": [
+    {
+      "name": "comment.block.gbz80",
+      "begin": "/\\*",
+      "end": "\\*/",
+      "captures": {
+        "0": {
+          "name": "punctuation.definition.comment.gbz80"
+        }
+      }
+    },
+    {
+      "name": "comment.line.gbz80",
+      "match": ";.*$"
+    },
+    {
+      "name": "comment.line.alternative.gbz80",
+      "match": "^\\*.*$"
+    },
+    {
+      "name": "string.quoted.triple.raw.gbz80",
+      "begin": "#\"\"\"",
+      "end": "\"\"\""
+    },
+    {
+      "name": "string.quoted.triple.gbz80",
+      "begin": "\"\"\"",
+      "end": "\"\"\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.gbz80",
+          "match": "\\\\."
+        }
+      ]
+    },
+    {
+      "name": "string.quoted.double.raw.gbz80",
+      "begin": "#\"",
+      "end": "\""
+    },
+    {
+      "name": "string.quoted.double.gbz80",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "contentName": "meta.embedded.string.gbz80",
+          "begin": "{",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.section.embedded.begin.gbz80"
+            }
+          },
+          "end": "}",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.embedded.end.gbz80"
+            }
+          },
+          "patterns": [
+            {
+              "include": "$self"
+            }
+          ]
+        },
+        {
+          "name": "constant.character.escape.gbz80",
+          "match": "\\\\."
+        }
+      ]
+    },
+    {
+      "name": "keyword.other.opcode.gbz80",
+      "match": "(?i:adc|add|and|bit|call|ccf|cp|cpl|daa|dec|di|ei|halt|inc|jp|jr|ld|ldh|ldi|ldd|nop|or|pop|push|res|ret|reti|rl|rla|rlc|rlca|rr|rra|rrc|rrca|rst|set|sbc|scf|sla|sra|srl|stop|sub|swap|xor)(?![\\w#$@])"
+    },
+    {
+      "name": "variable.language.registercodes.gbz80",
+      "match": "(?i:a|f|b|c|d|e|h|l|af|bc|de|hl|hli|hld|sp|pc|z|nz|nc)(?![\\w#$@])"
+    },
+    {
+      "match": "((?i:bank))(?![\\w#$@])(\\s*\\[)",
+      "captures": {
+        "1": {
+          "name": "keyword.control.gbz80"
+        }
+      }
+    },
+    {
+      "match": "^\\s*((?i:def))(?![\\w#$@])",
+      "captures": {
+        "1": {
+          "name": "keyword.control.gbz80"
+        }
+      }
+    },
+    {
+      "name": "keyword.control.gbz80",
+      "match": "(?i:include|incbin|export|global|union|fragment|nextu|endu|print|println|printt|printv|printi|printf|assert|static_assert|fatal|fail|warn|if|elif|else|endc|purge|for|rept|endr|break|opt|popo|pusho|pops|pushs|equ|equs|macro|endm|shift|charmap|newcharmap|setcharmap|pushc|popc|redef|rsreset|rsset|rb|rw|rl|db|dw|dl|ds|section|endsection|rom0|romx|vram|sram|wram0|wramx|oam|hram|align|load|endl)(?![\\w#$@])"
+    },
+    {
+      "name": "support.function.gbz80",
+      "match": "(?i:acos|asin|atan|atan2|bank|bitwidth|bytelen|ceil|charcmp|charlen|charsize|charsub|charval|cos|def|div|floor|fmod|high|incharmap|isconst|log|low|mul|pow|readfile|revchar|round|sin|sizeof|startof|strbyte|strcat|strchar|strcmp|strfind|strfmt|strin|strlen|strlwr|strrfind|strrin|strrpl|strslice|strsub|strupr|tan|tzcount)(?![\\w#$@])"
+    },
+    {
+      "match": "(?i:#?((?:(?:[a-z_][\\w#$@]*)?\\.[\\w#$@]+)|(?:[a-z_][\\w#$@]*)):{0,2})",
+      "captures": {
+        "1": {
+          "name": "variable.other.gbz80"
+        }
+      }
+    },
+    {
+      "name": "constant.numeric.fixed.gbz80",
+      "match": "\\b\\d[_\\d]*\\.\\d+(?:q\\d+)?\\b"
+    },
+    {
+      "name": "constant.numeric.decimal.gbz80",
+      "match": "\\b\\d[_\\d]*\\b"
+    },
+    {
+      "name": "constant.numeric.hex.gbz80",
+      "match": "(?i)(?:\\$|0x)[\\da-f][_\\da-f]*\\b"
+    },
+    {
+      "name": "constant.numeric.binary.gbz80",
+      "match": "(?i)(?:\\%|0b)[01][_01]*\\b"
+    },
+    {
+      "name": "constant.numeric.octal.gbz80",
+      "match": "(?i)(?:\\&|0o)[0-7][_0-7]*\\b"
+    },
+    {
+      "name": "constant.numeric.gbgfx.gbz80",
+      "match": "`[0-3][_0-3]*\\b"
+    }
+  ],
+  "aliases": [
+    "gbz80",
+    "rgbds"
+  ]
+}
