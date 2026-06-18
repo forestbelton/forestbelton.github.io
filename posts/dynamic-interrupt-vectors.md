@@ -35,7 +35,7 @@ On a limited system like the Game Boy, every instruction matters. Instead of add
 
 ## Dynamic interrupts
 
-You _could_ just store the pointer somewhere in WRAM (`$c000`-`$dfff`) and load it into HL before performing an indirect jump. In assembly, this would be:
+You _could_ just store the pointer somewhere in WRAM (`$c000-$dfff`) and load it into HL before performing an indirect jump. In assembly, this would be:
 
 ```gbz80
 ld a, [$c000] ; (4 cycles) Load from $c000 (start of WRAM)
@@ -55,7 +55,7 @@ ld h, a       ; (1 cycle ) Store high byte in H
 jp hl         ; (1 cycle ) Jump to address pointed to by HL
 ```
 
-This is 7 bytes, which _can_ be stored at the ISR address. Nothing too extraordinary here &mdash; a standard solution I would have probably come up with on my own. The fun part is in what follows.
+This is 7 bytes, which _can_ be stored at the ISR address. Nothing too extraordinary here &mdash; a standard solution one can come up with on their own. The fun part is in what follows.
 
 ## The clever trick
 
