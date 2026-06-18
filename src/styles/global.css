@@ -197,6 +197,82 @@ h4 {
   color: var(--fg-muted);
 }
 
+/* ---- Tables ---- */
+.article-body table {
+  border-collapse: collapse;
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+  font-size: 0.95rem;
+}
+
+.article-body th,
+.article-body td {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.article-body th {
+  font-weight: 600;
+  background: var(--code-bg);
+}
+
+.article-body tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--code-bg) 50%, transparent);
+}
+
+/* ---- Emphasis ---- */
+.article-body em,
+.article-body i {
+  font-style: italic;
+}
+
+/* ---- Footnotes ---- */
+.article-body .footnotes {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--fg-muted);
+}
+
+/* The "Footnotes" heading ships with class="sr-only"; show it as a small label. */
+.article-body .footnotes h2 {
+  margin: 0 0 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--fg-muted);
+}
+
+.article-body .footnotes ol {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.article-body .footnotes li + li {
+  margin-top: 0.4rem;
+}
+
+.article-body .footnotes li > p {
+  margin: 0.25rem 0;
+}
+
+.article-body .footnotes li:target {
+  /* highlight the note you just jumped to */
+  background: var(--code-bg);
+  border-radius: 4px;
+}
+
+.article-body a[data-footnote-backref] {
+  margin-left: 0.35rem;
+  text-decoration: none;
+}
+
 /* Math: let display equations scroll horizontally on small screens. */
 .article-body mjx-container[display="true"] {
   overflow-x: auto;
