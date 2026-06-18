@@ -1,0 +1,42 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import type { Post } from "../utils/posts";
+import { formatDate, readingTime } from "../utils/posts";
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { title, description, pubDate, updatedDate, tags } = post.data;
+const minutes = readingTime(post.body ?? "");
+---
+
+<BaseLayout title={title} description={description} article>
+  <article class="article">
+    <header>
+      <h1>{title}</h1>
+      <div class="post-meta">
+        <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+        {" · "}{minutes} min read
+        {
+          updatedDate && (
+            <span> · updated {formatDate(updatedDate)}</span>
+          )
+        }
+      </div>
+      {
+        tags.length > 0 && (
+          <ul class="tags">
+            {tags.map((tag) => (
+              <li>{tag}</li>
+            ))}
+          </ul>
+        )
+      }
+    </header>
+    <div class="article-body">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,19 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SITE } from "../consts";
+---
+
+<BaseLayout title="About">
+  <article class="article">
+    <header>
+      <h1>About</h1>
+    </header>
+    <div class="article-body">
+      <p>
+        Hi, I'm {SITE.author}. This is where I write about software, math, and
+        whatever else I'm thinking about.
+      </p>
+      <p>Edit this page at <code>src/pages/about.astro</code>.</p>
+    </div>
+  </article>
+</BaseLayout>
