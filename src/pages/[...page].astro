@@ -21,7 +21,7 @@ const { page } = Astro.props;
 <BaseLayout>
   {
     page.data.length === 0 ? (
-      <p>No posts yet. Add a markdown file to <code>posts/</code> to get started.</p>
+      <p>No posts yet.</p>
     ) : (
       <ul class="post-list">
         {page.data.map((post) => (
